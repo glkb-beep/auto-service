@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гараж-ремонт — Автосервис и техцентр в Москве</title>
+  <meta name="description" content="Честный ремонт и плановое ТО автомобилей с гарантией 1 год по заказ-наряду. Онлайн-калькулятор ТО, фотоотчет перед заменой деталей, 6 подъемников." />
+
+  <!-- Open Graph для красивого превью при отправке ссылки в Telegram / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Гараж-ремонт — Автосервис и техцентр в Москве" />
+  <meta property="og:description" content="Плановое ТО и ремонт автомобилей с фиксированной сметой, фотоотчетом в мессенджер и гарантией 1 год / 20 000 км." />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Встроенный векторный Favicon (иконка во вкладке браузера) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1F24' stroke='%23D97736' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D97736' font-family='monospace' font-weight='700' font-size='26'%3E%D0%93%D0%A0%3C/text%3E%3C/svg%3E" />
+
+  <!-- Шрифты Google Fonts с поддержкой кириллицы -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS через CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            asphalt: '#131518',
+            slateDark: '#1C1F24',
+            slateSoft: '#23272E',
+            steelLine: '#2D323B',
+            chalk: '#F3F5F7',
+            steel: '#ABB3BF',
+            steelMuted: '#8992A0',
+            copper: '#D97736',
+            copperHover: '#C26527',
+          },
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-asphalt text-chalk font-sans antialiased selection:bg-copper/30 selection:text-chalk overflow-x-hidden pb-16 sm:pb-0">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-asphalt/92 backdrop-blur-md border-b border-steelLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Строгий текстовый логотип -->
+      <a href="#" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-slateDark border border-steelLine flex items-center justify-center text-copper font-mono font-semibold text-sm group-hover:border-copper transition-colors shrink-0">
+          ГР
+        </div>
+        <div class="flex flex-col">
+          <span class="text-lg font-bold tracking-tight text-chalk leading-tight whitespace-nowrap">Гараж-ремонт</span>
+          <span class="text-xs uppercase tracking-[0.14em] text-steelMuted whitespace-nowrap">Техцентр · Москва</span>
+        </div>
+      </a>
+
+      <!-- Навигация для десктопа (без переносов строк) -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-[14px] xl:text-[15px] font-medium text-steel">
+        <a href="#services" class="whitespace-nowrap hover:text-chalk transition-colors">Услуги и цены</a>
+        <a href="#calculator" class="whitespace-nowrap hover:text-chalk transition-colors">Калькулятор ТО</a>
+        <a href="#brands" class="whitespace-nowrap hover:text-chalk transition-colors">Марки авто</a>
+        <a href="#principles" class="whitespace-nowrap hover:text-chalk transition-colors">Как работаем</a>
+        <a href="#contacts" class="whitespace-nowrap hover:text-chalk transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Правая часть: телефон (без переноса), кнопка записи и мобильное меню -->
+      <div class="flex items-center gap-3 xl:gap-5 shrink-0">
+        <a
+          href="tel:+74958421404"
+          class="hidden xl:inline-block font-mono text-[15px] font-medium text-chalk hover:text-copper transition-colors whitespace-nowrap"
+        >
+          +7 (495) 842-14-04
+        </a>
+
+        <button
+          type="button"
+          onclick="openBookingModal('')"
+          class="hidden sm:inline-flex items-center justify-center h-11 px-5 rounded-xl bg-copper text-chalk text-sm font-semibold hover:bg-copperHover transition-colors cursor-pointer whitespace-nowrap"
+        >
+          Записаться на сервис
+        </button>
+
+        <!-- Кнопка мобильного меню -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Открыть меню"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-slateDark border border-steelLine text-chalk hover:border-steel transition-colors cursor-pointer"
+        >
+          <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slateDark border-b border-steelLine px-4 pt-3 pb-6 space-y-1">
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-chalk border-b border-steelLine/60">Услуги и цены</a>
+      <a href="#calculator" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-chalk border-b border-steelLine/60">Калькулятор ТО</a>
+      <a href="#brands" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-chalk border-b border-steelLine/60">Марки авто</a>
+      <a href="#principles" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-chalk border-b border-steelLine/60">Как работаем</a>
+      <a href="#contacts" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-chalk">Контакты</a>
+
+      <div class="pt-4 space-y-3">
+        <a href="tel:+74958421404" class="block text-center font-mono text-base font-semibold text-chalk hover:text-copper">
+          +7 (495) 842-14-04
+        </a>
+        <button
+          type="button"
+          onclick="toggleMobileMenu(); openBookingModal('');"
+          class="w-full h-12 rounded-xl bg-copper text-chalk text-sm font-semibold hover:bg-copperHover transition-colors cursor-pointer"
+        >
+          Записаться на сервис
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Левая колонка: оффер и действия -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-slateDark border border-steelLine text-[13px] sm:text-sm font-medium text-steel">
+              <span class="w-2 h-2 rounded-full bg-copper shrink-0"></span>
+              <span>Работаем ежедневно 09:00–21:00 · 6 подъемников</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.14] tracking-tight text-chalk">
+              Честный ремонт и плановое ТО автомобилей с гарантией по заказ-наряду
+            </h1>
+
+            <p class="text-base sm:text-[17px] text-steel leading-relaxed max-w-xl">
+              Называем точную стоимость до начала работ. Если в процессе находим скрытую неисправность, присылаем фото и видео в Telegram или WhatsApp и меняем деталь только после вашего согласия.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a
+                href="#calculator"
+                class="inline-flex items-center justify-center h-12 px-7 rounded-xl bg-copper text-chalk text-[15px] font-semibold hover:bg-copperHover transition-colors"
+              >
+                Рассчитать стоимость ТО
+              </a>
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center h-12 px-7 rounded-xl bg-slateDark border border-steelLine text-chalk text-[15px] font-semibold hover:border-steel transition-colors"
+              >
+                Прайс-лист
+              </a>
+            </div>
+
+            <!-- Ключевые технические факты -->
+            <div class="pt-6 border-t border-steelLine grid grid-cols-2 sm:grid-cols-3 gap-5">
+              <div>
+                <p class="font-mono text-xl font-bold text-chalk">1 год</p>
+                <p class="text-[13px] sm:text-sm text-steel mt-1">или 20 000 км гарантии</p>
+              </div>
+              <div>
+                <p class="font-mono text-xl font-bold text-chalk">15 мин</p>
+                <p class="text-[13px] sm:text-sm text-steel mt-1">оценка сметы по VIN</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="font-mono text-xl font-bold text-chalk">0 ₽</p>
+                <p class="text-[13px] sm:text-sm text-steel mt-1">осмотр ходовой при ТО</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: атмосферное фото техцентра -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden bg-slateDark border border-steelLine aspect-[4/3] sm:aspect-[5/4]">
+              <img
+                src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1200&q=80"
+                alt="Чистый ремонтный бокс техцентра Гараж-ремонт с подъемниками"
+                onerror="this.src='https://placehold.co/900x720/1C1F24/ABB3BF?text=Техцентр+Гараж-ремонт'"
+                class="w-full h-full object-cover"
+              />
+              <!-- Информационная подпись внизу фото -->
+              <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 bg-asphalt/92 backdrop-blur-sm border border-steelLine rounded-xl px-4 py-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-sm font-semibold text-chalk">ул. Дорожная, 54, корп. 4, стр. 2</p>
+                  <p class="text-xs sm:text-[13px] text-steel mt-0.5">Свободный заезд без пропуска · Комната ожидания с Wi-Fi</p>
+                </div>
+                <span class="hidden sm:inline-block font-mono text-xs font-semibold text-copper whitespace-nowrap">Боксы 1–6</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «ОБСЛУЖИВАЕМЫЕ МАРКИ» ==================== -->
+    <section id="brands" class="py-16 sm:py-22 bg-slateDark/60 border-y border-steelLine">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-9">
+          <div>
+            <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-copper mb-2">Специализация</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-chalk">Обслуживаемые марки автомобилей</h2>
+          </div>
+          <p class="text-sm sm:text-[15px] text-steel max-w-lg leading-relaxed">
+            В наличии дилерские и мультимарочные сканеры, специнструмент для выставления фаз ГРМ и оригинальные каталоги подбора запчастей по VIN.
+          </p>
+        </div>
+
+        <!-- Вкладки групп марок -->
+        <div class="flex flex-wrap gap-2.5 mb-6" role="tablist" aria-label="Группы марок автомобилей">
+          <button type="button" onclick="switchBrandGroup('europe')" data-brand-tab="europe" class="brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-copper text-chalk">
+            Европейские
+          </button>
+          <button type="button" onclick="switchBrandGroup('japan')" data-brand-tab="japan" class="brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-asphalt border border-steelLine text-steel hover:text-chalk">
+            Японские
+          </button>
+          <button type="button" onclick="switchBrandGroup('korea')" data-brand-tab="korea" class="brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-asphalt border border-steelLine text-steel hover:text-chalk">
+            Корейские
+          </button>
+          <button type="button" onclick="switchBrandGroup('china')" data-brand-tab="china" class="brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-asphalt border border-steelLine text-steel hover:text-chalk">
+            Китайские
+          </button>
+          <button type="button" onclick="switchBrandGroup('russia')" data-brand-tab="russia" class="brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-asphalt border border-steelLine text-steel hover:text-chalk">
+            Отечественные
+          </button>
+        </div>
+
+        <!-- Сетка марок (рендерится через JS) -->
+        <div class="bg-asphalt rounded-2xl border border-steelLine p-6 sm:p-7">
+          <div id="brands-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5"></div>
+          <div id="brands-scanner-note" class="mt-6 pt-5 border-t border-steelLine flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-steel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «УСЛУГИ И ПРОЗРАЧНЫЙ ПРАЙС» ==================== -->
+    <section id="services" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-copper mb-2">Прайс-лист</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-chalk">Услуги и прозрачные цены на работы</h2>
+          <p class="text-[15px] sm:text-base text-steel mt-3 leading-relaxed">
+            Указываем реальную стоимость работ без уловок «от 500 ₽». Нажмите «Записаться» напротив нужной операции — название услуги автоматически попадет в форму заявки.
+          </p>
+        </div>
+
+        <!-- Вкладки категорий услуг -->
+        <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Категории услуг">
+          <button type="button" onclick="switchServiceTab('to')" data-service-tab="to" class="service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-copper text-chalk">
+            Плановое ТО
+          </button>
+          <button type="button" onclick="switchServiceTab('suspension')" data-service-tab="suspension" class="service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-slateDark border border-steelLine text-steel hover:text-chalk">
+            Ходовая и тормоза
+          </button>
+          <button type="button" onclick="switchServiceTab('diagnostics')" data-service-tab="diagnostics" class="service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-slateDark border border-steelLine text-steel hover:text-chalk">
+            Диагностика и электрика
+          </button>
+          <button type="button" onclick="switchServiceTab('engine')" data-service-tab="engine" class="service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-slateDark border border-steelLine text-steel hover:text-chalk">
+            Двигатель и ГРМ
+          </button>
+        </div>
+
+        <!-- Таблица прайса -->
+        <div class="bg-slateDark rounded-2xl border border-steelLine overflow-hidden">
+          <!-- Заголовки колонок (видны на десктопе) -->
+          <div class="hidden md:grid grid-cols-12 gap-4 px-7 py-4 bg-slateSoft/70 border-b border-steelLine text-[13px] font-mono uppercase tracking-wider text-steel">
+            <div class="col-span-5">Наименование работы</div>
+            <div class="col-span-2">Время</div>
+            <div class="col-span-2 text-right">Легковой</div>
+            <div class="col-span-2 text-right">Кроссовер / SUV</div>
+            <div class="col-span-1"></div>
+          </div>
+
+          <!-- Строки услуг (рендерятся через JS) -->
+          <div id="services-list" class="divide-y divide-steelLine"></div>
+
+          <div class="px-6 sm:px-7 py-4 bg-asphalt/60 border-t border-steelLine flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[13px] sm:text-sm text-steel">
+            <span>Цены указаны за работу без учета расходников. Снятие и установка металлической защиты картера — 450 ₽.</span>
+            <button type="button" onclick="openLegalModal('rules')" class="text-left sm:text-right underline decoration-steelLine text-chalk hover:text-copper transition-colors cursor-pointer whitespace-nowrap">
+              Правила оказания услуг
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ТО ==================== -->
+    <section id="calculator" class="py-16 sm:py-24 bg-slateDark/60 border-y border-steelLine">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-copper mb-2">Онлайн-расчет</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-chalk">Калькулятор планового ТО</h2>
+          <p class="text-[15px] sm:text-base text-steel mt-3 leading-relaxed">
+            Выберите параметры автомобиля и нужные операции — система сразу рассчитает ориентировочную стоимость и время пребывания машины в боксе.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Левая часть: настройки калькулятора -->
+          <div class="lg:col-span-7 bg-asphalt rounded-2xl border border-steelLine p-6 sm:p-8 space-y-8">
+            <!-- Шаг 1: Класс автомобиля -->
+            <div class="space-y-3.5">
+              <p class="text-[13px] font-mono uppercase tracking-wider text-steel">1. Класс автомобиля</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="setCalcClass('sedan')" data-calc-class="sedan" class="calc-class-btn p-4 rounded-xl text-sm font-medium border transition-colors cursor-pointer bg-copper border-copper text-chalk text-left">
+                  <span class="block text-[15px] font-semibold">Седан / Хэтчбек</span>
+                  <span class="block text-[13px] opacity-90 mt-1">B, C, D классы</span>
+                </button>
+                <button type="button" onclick="setCalcClass('crossover')" data-calc-class="crossover" class="calc-class-btn p-4 rounded-xl text-sm font-medium border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk text-left">
+                  <span class="block text-[15px] font-semibold text-chalk">Кроссовер</span>
+                  <span class="block text-[13px] text-steel mt-1">Компактные и средние</span>
+                </button>
+                <button type="button" onclick="setCalcClass('suv')" data-calc-class="suv" class="calc-class-btn p-4 rounded-xl text-sm font-medium border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk text-left">
+                  <span class="block text-[15px] font-semibold text-chalk">Внедорожник</span>
+                  <span class="block text-[13px] text-steel mt-1">Рамные и микроавтобусы</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Шаг 2 и 3: Тип двигателя и запчасти -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-3.5">
+                <p class="text-[13px] font-mono uppercase tracking-wider text-steel">2. Тип двигателя</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="setCalcEngine('petrol')" data-calc-engine="petrol" class="calc-engine-btn h-11 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer bg-copper border-copper text-chalk">
+                    Бензин
+                  </button>
+                  <button type="button" onclick="setCalcEngine('diesel')" data-calc-engine="diesel" class="calc-engine-btn h-11 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk">
+                    Дизель
+                  </button>
+                </div>
+              </div>
+
+              <div class="space-y-3.5">
+                <p class="text-[13px] font-mono uppercase tracking-wider text-steel">3. Расходники и запчасти</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="setCalcParts('service')" data-calc-parts="service" class="calc-parts-btn h-11 px-3 rounded-xl text-[13px] sm:text-sm font-semibold border transition-colors cursor-pointer bg-copper border-copper text-chalk">
+                    Запчасти сервиса
+                  </button>
+                  <button type="button" onclick="setCalcParts('own')" data-calc-parts="own" class="calc-parts-btn h-11 px-3 rounded-xl text-[13px] sm:text-sm font-semibold border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk">
+                    Привезу свои
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Шаг 4: Список работ -->
+            <div class="space-y-3.5">
+              <p class="text-[13px] font-mono uppercase tracking-wider text-steel">4. Выберите нужные работы</p>
+              <div id="calc-works-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Правая часть: итоговая смета в реальном времени -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-asphalt rounded-2xl border border-steelLine p-6 sm:p-8 space-y-6">
+              <div class="flex items-start justify-between gap-4 border-b border-steelLine pb-5">
+                <div>
+                  <p class="text-[13px] font-mono uppercase tracking-wider text-steel">Предварительная смета</p>
+                  <p id="calc-config-label" class="text-[15px] font-semibold text-chalk mt-1">Седан / Хэтчбек · Бензин</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="text-[13px] text-steel">Время в боксе</p>
+                  <p id="calc-total-time" class="font-mono text-[15px] font-semibold text-copper mt-0.5">~ 45 мин</p>
+                </div>
+              </div>
+
+              <!-- Детализация -->
+              <div class="space-y-3 text-[15px]">
+                <div class="flex justify-between gap-4 text-steel">
+                  <span>Стоимость работ</span>
+                  <span id="calc-labor-cost" class="font-mono font-semibold text-chalk whitespace-nowrap">0 ₽</span>
+                </div>
+                <div class="flex justify-between gap-4 text-steel">
+                  <span id="calc-parts-label">Расходники сервиса</span>
+                  <span id="calc-parts-cost" class="font-mono font-semibold text-chalk whitespace-nowrap">0 ₽</span>
+                </div>
+              </div>
+
+              <!-- Выбранные пункты -->
+              <div class="pt-4 border-t border-steelLine">
+                <p class="text-[13px] font-medium text-steel mb-2.5">В расчет включено:</p>
+                <ul id="calc-selected-summary" class="space-y-2 text-sm text-chalk/95"></ul>
+              </div>
+
+              <!-- Четко выделенный блок итоговой суммы -->
+              <div class="p-4 sm:p-5 rounded-xl bg-slateDark border border-copper/50 flex items-baseline justify-between gap-4">
+                <span class="text-sm sm:text-[15px] font-medium text-steel">Итого ориентировочно:</span>
+                <span id="calc-total-price" class="font-mono text-3xl sm:text-[34px] font-bold text-chalk whitespace-nowrap">0 ₽</span>
+              </div>
+
+              <!-- Кнопки действий -->
+              <div class="space-y-2.5">
+                <button
+                  type="button"
+                  onclick="submitCalculatorToModal()"
+                  class="w-full h-12 px-6 rounded-xl bg-copper text-chalk text-[15px] font-semibold hover:bg-copperHover transition-colors cursor-pointer"
+                >
+                  Зафиксировать расчет и записаться
+                </button>
+                <button
+                  type="button"
+                  onclick="sendCalculatorToWhatsApp()"
+                  class="w-full h-11 px-6 rounded-xl bg-slateDark border border-steelLine text-chalk text-sm font-medium hover:border-copper transition-colors cursor-pointer"
+                >
+                  Отправить расчет мастеру в WhatsApp &rarr;
+                </button>
+              </div>
+
+              <p class="text-[13px] text-steelMuted leading-relaxed">
+                Точную стоимость расходников (масло с нужным допуском и фильтры) мастер подтвердит по VIN-номеру до начала работ.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «КАК МЫ ЗАЩИЩАЕМ ОТ ЛИШНИХ ТРАТ» ==================== -->
+    <section id="principles" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-copper mb-2">Стандарты работы</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-chalk">Как мы защищаем вас от лишних трат</h2>
+          <p class="text-[15px] sm:text-base text-steel mt-3 leading-relaxed">
+            Вместо купленных отзывов — понятные правила приемки и ремонта, которые фиксируются в заказ-наряде.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Принцип 1 -->
+          <div class="p-7 rounded-2xl bg-slateDark border border-steelLine flex flex-col justify-between space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-asphalt border border-steelLine flex items-center justify-center text-copper">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <span class="font-mono text-sm text-steelMuted">01</span>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-xl font-semibold text-chalk leading-snug">Фото и видео до замены</h3>
+              <p class="text-[15px] text-steel leading-relaxed">
+                Если механик видит люфт шаровой или течь сальника, снимаем узел на видео и отправляем вам в мессенджер со сметой. Без согласия ничего не меняем.
+              </p>
+            </div>
+          </div>
+
+          <!-- Принцип 2 -->
+          <div class="p-7 rounded-2xl bg-slateDark border border-steelLine flex flex-col justify-between space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-asphalt border border-steelLine flex items-center justify-center text-copper">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+              <span class="font-mono text-sm text-steelMuted">02</span>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-xl font-semibold text-chalk leading-snug">Старые детали в багажник</h3>
+              <p class="text-[15px] text-steel leading-relaxed">
+                Все снятые запчасти, канистру с остатком масла и упаковки от новых фильтров аккуратно складываем в чистую коробку в багажник.
+              </p>
+            </div>
+          </div>
+
+          <!-- Принцип 3 -->
+          <div class="p-7 rounded-2xl bg-slateDark border border-steelLine flex flex-col justify-between space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-asphalt border border-steelLine flex items-center justify-center text-copper">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="font-mono text-sm text-steelMuted">03</span>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-xl font-semibold text-chalk leading-snug">Фиксированная смета</h3>
+              <p class="text-[15px] text-steel leading-relaxed">
+                Итоговая сумма фиксируется в заказ-наряде при приемке автомобиля. При выдаче вы платите ровно ту цифру, о которой договорились заранее.
+              </p>
+            </div>
+          </div>
+
+          <!-- Принцип 4 -->
+          <div class="p-7 rounded-2xl bg-slateDark border border-steelLine flex flex-col justify-between space-y-6">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-asphalt border border-steelLine flex items-center justify-center text-copper">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span class="font-mono text-sm text-steelMuted">04</span>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-xl font-semibold text-chalk leading-snug">Гарантия 1 год / 20 000 км</h3>
+              <p class="text-[15px] text-steel leading-relaxed">
+                Даем официальную гарантию на выполненные слесарные работы и запчасти, приобретенные на нашем складе, с отметкой в документах.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БЛОК «КОНТАКТЫ И ИНТЕРАКТИВНАЯ КАРТА» ==================== -->
+    <section id="contacts" class="py-16 sm:py-24 bg-slateDark/60 border-t border-steelLine">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Левая колонка: усиленные контакты и реальная карта Яндекса -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.18em] text-copper mb-2">Контакты и проезд</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-chalk">Приезжайте на диагностику</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-asphalt border border-steelLine space-y-1.5">
+                <p class="text-xs font-mono uppercase tracking-wider text-steelMuted">Адрес техцентра</p>
+                <p class="text-[15px] font-semibold text-chalk">ул. Дорожная, 54, корп. 4, стр. 2</p>
+                <p class="text-[13px] text-steel">Съезд с Варшавского шоссе, КПП без пропуска</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-asphalt border border-steelLine space-y-1.5">
+                <p class="text-xs font-mono uppercase tracking-wider text-steelMuted">Режим работы</p>
+                <p class="text-[15px] font-semibold text-chalk">Ежедневно, 09:00 – 21:00</p>
+                <p class="text-[13px] text-steel">Без выходных и перерывов</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-asphalt border border-steelLine space-y-1.5">
+                <p class="text-xs font-mono uppercase tracking-wider text-steelMuted">Телефон приемки</p>
+                <a href="tel:+74958421404" class="inline-block font-mono text-lg font-bold text-chalk hover:text-copper transition-colors whitespace-nowrap">
+                  +7 (495) 842-14-04
+                </a>
+                <p class="text-[13px] text-steel">Мастер-приемщик на линии</p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-asphalt border border-steelLine space-y-2.5">
+                <p class="text-xs font-mono uppercase tracking-wider text-steelMuted">Мессенджеры (оценка по VIN)</p>
+                <div class="flex items-center gap-2.5">
+                  <a
+                    href="https://t.me/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center h-9 px-4 rounded-xl bg-slateDark border border-steelLine text-[13px] font-semibold text-chalk hover:border-copper transition-colors"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href="https://wa.me/74958421404"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center h-9 px-4 rounded-xl bg-slateDark border border-steelLine text-[13px] font-semibold text-chalk hover:border-copper transition-colors"
+                  >
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Реальная интерактивная карта Яндекса + ориентиры проезда -->
+            <div class="rounded-2xl overflow-hidden bg-asphalt border border-steelLine">
+              <div class="relative h-72 sm:h-80 w-full bg-slateDark">
+                <iframe
+                  title="Техцентр Гараж-ремонт на Яндекс Картах"
+                  src="https://yandex.ru/map-widget/v1/?ll=37.6196%2C55.5955&z=15&pt=37.6196,55.5955,pm2orm"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="p-4 sm:px-5 bg-asphalt border-t border-steelLine flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-[13px] text-steel">
+                  <strong class="text-chalk">Ориентир:</strong> 6 мин от м. Улица Академика Янгеля, серые ворота «Боксы 1–6».
+                </p>
+                <a
+                  href="https://yandex.ru/maps/?rtext=~55.5955,37.6196"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-slateDark border border-steelLine text-[13px] font-semibold text-chalk hover:border-copper transition-colors whitespace-nowrap shrink-0"
+                >
+                  Построить маршрут &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: улучшенная форма записи -->
+          <div class="lg:col-span-6">
+            <div class="bg-asphalt rounded-2xl p-6 sm:p-9 border border-steelLine">
+              <h3 class="text-2xl sm:text-[26px] font-bold text-chalk mb-2">Запись на диагностику или ремонт</h3>
+              <p class="text-[15px] text-steel mb-7 leading-relaxed">
+                Укажите контакты и задачу — мастер-приемщик перезвонит или напишет в мессенджер в течение 15 минут с расчетом и свободными окнами.
+              </p>
+
+              <form id="inline-booking-form" onsubmit="handleBookingSubmit(event, 'inline')" novalidate class="space-y-6">
+                <!-- Группа 1: Контактные данные -->
+                <div class="space-y-4">
+                  <p class="text-xs font-mono uppercase tracking-wider text-copper">Контактные данные</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="inline-name" class="block text-sm font-medium text-chalk mb-2">Ваше имя *</label>
+                      <input
+                        id="inline-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="Сергей"
+                        class="w-full h-12 px-4 rounded-xl bg-slateDark border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+                      />
+                    </div>
+                    <div>
+                      <label for="inline-phone" class="block text-sm font-medium text-chalk mb-2">Телефон или Telegram *</label>
+                      <input
+                        id="inline-phone"
+                        name="phone"
+                        type="text"
+                        required
+                        placeholder="+7 (999) 000-00-00"
+                        class="w-full h-12 px-4 rounded-xl bg-slateDark border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Группа 2: Информация об автомобиле -->
+                <div class="pt-5 border-t border-steelLine/80 space-y-4">
+                  <p class="text-xs font-mono uppercase tracking-wider text-copper">Информация об автомобиле</p>
+                  <div>
+                    <label for="inline-car" class="block text-sm font-medium text-chalk mb-2">Марка, модель, год или VIN</label>
+                    <input
+                      id="inline-car"
+                      name="car"
+                      type="text"
+                      placeholder="Например, Volkswagen Tiguan 2020, 2.0 TSI"
+                      class="w-full h-12 px-4 rounded-xl bg-slateDark border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="inline-comment" class="block text-sm font-medium text-chalk mb-2">Описание проблемы или нужные работы</label>
+                    <textarea
+                      id="inline-comment"
+                      name="comment"
+                      rows="3"
+                      placeholder="Плановое ТО + появился стук в передней подвеске на мелких неровностях"
+                      class="w-full p-4 rounded-xl bg-slateDark border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper resize-none"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Обязательное согласие на обработку ПДн по 152-ФЗ (по умолчанию снято) -->
+                <div class="p-4 rounded-xl bg-slateDark/70 border border-steelLine">
+                  <label class="flex items-start gap-3 text-[13px] sm:text-sm text-steel leading-relaxed cursor-pointer">
+                    <input
+                      id="inline-consent"
+                      name="consent"
+                      type="checkbox"
+                      required
+                      class="mt-1 w-4 h-4 rounded border-steelLine accent-copper cursor-pointer shrink-0"
+                    />
+                    <span>
+                      Я даю <button type="button" onclick="openLegalModal('consent')" class="underline text-chalk hover:text-copper cursor-pointer">согласие на обработку персональных данных</button> в соответствии с <button type="button" onclick="openLegalModal('privacy')" class="underline text-chalk hover:text-copper cursor-pointer">Политикой конфиденциальности</button>.
+                    </span>
+                  </label>
+                </div>
+
+                <!-- Сообщение об ошибке валидации (данные в полях сохраняются) -->
+                <div id="inline-form-error" class="hidden p-4 rounded-xl bg-red-950/50 border border-red-500/50 text-sm text-red-200"></div>
+
+                <button
+                  type="submit"
+                  class="w-full h-12 rounded-xl bg-copper text-chalk text-[15px] font-semibold hover:bg-copperHover transition-colors cursor-pointer"
+                >
+                  Отправить заявку мастеру
+                </button>
+
+                <div id="inline-form-status" class="hidden p-4 rounded-xl bg-slateDark border border-copper/60 text-sm text-chalk"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПОДВАЛ (FOOTER) И ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ ==================== -->
+  <footer class="bg-asphalt border-t border-steelLine py-14 text-sm text-steel">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xl font-bold text-chalk">Гараж-ремонт</span>
+          <p class="text-sm text-steel mt-1">Техцентр ремонта и обслуживания автомобилей · ул. Дорожная, 54, корп. 4, стр. 2</p>
+        </div>
+
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href="#services" class="hover:text-chalk transition-colors">Услуги и цены</a>
+          <a href="#calculator" class="hover:text-chalk transition-colors">Калькулятор ТО</a>
+          <a href="#brands" class="hover:text-chalk transition-colors">Марки авто</a>
+          <a href="#principles" class="hover:text-chalk transition-colors">Как работаем</a>
+          <a href="#contacts" class="hover:text-chalk transition-colors">Контакты</a>
+        </div>
+      </div>
+
+      <!-- Ссылки на обязательные юридические документы -->
+      <div class="pt-6 border-t border-steelLine flex flex-wrap gap-x-6 gap-y-3 text-[13px] sm:text-sm">
+        <button type="button" onclick="openLegalModal('privacy')" class="hover:text-chalk underline decoration-steelLine cursor-pointer">
+          Политика обработки персональных данных
+        </button>
+        <button type="button" onclick="openLegalModal('consent')" class="hover:text-chalk underline decoration-steelLine cursor-pointer">
+          Согласие на обработку ПДн
+        </button>
+        <button type="button" onclick="openLegalModal('rules')" class="hover:text-chalk underline decoration-steelLine cursor-pointer">
+          Правила оказания услуг автосервиса и гарантия (ПП РФ № 290)
+        </button>
+        <button type="button" onclick="showCookieBanner(true)" class="hover:text-chalk underline decoration-steelLine cursor-pointer">
+          Настройки файлов cookie
+        </button>
+      </div>
+
+      <!-- Реквизиты и оговорка по ст. 437 ГК РФ (увеличена читаемость) -->
+      <div class="pt-5 border-t border-steelLine/60 grid grid-cols-1 lg:grid-cols-12 gap-5 text-[13px] leading-relaxed text-steelMuted">
+        <div class="lg:col-span-7 space-y-1.5">
+          <p class="text-steel">ООО «Техцентр Гараж-ремонт» · ИНН 7726481920 · ОГРН 1227700543210</p>
+          <p>Юридический адрес: 117545, г. Москва, ул. Дорожная, д. 54, корп. 4, стр. 2 · E-mail по вопросам ПДн: privacy@garage-remont.ru</p>
+          <p>© <span id="current-year"></span> «Гараж-ремонт». Все права защищены.</p>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <p>
+            Расчеты в калькуляторе и цены на сайте носят исключительно информационный характер и ни при каких условиях не являются публичной офертой, определяемой положениями статьи 437 Гражданского кодекса РФ.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ПЛАВАЮЩАЯ МОБИЛЬНАЯ ПАНЕЛЬ БЫСТРЫХ ДЕЙСТВИЙ ==================== -->
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-asphalt/95 backdrop-blur-md border-t border-steelLine px-4 py-2.5 grid grid-cols-2 gap-3">
+    <a
+      href="tel:+74958421404"
+      class="h-11 rounded-xl bg-slateDark border border-steelLine text-chalk text-sm font-semibold flex items-center justify-center gap-2"
+    >
+      <svg class="w-4 h-4 text-copper" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      </svg>
+      <span>Позвонить</span>
+    </a>
+    <button
+      type="button"
+      onclick="openBookingModal('')"
+      class="h-11 rounded-xl bg-copper text-chalk text-sm font-semibold flex items-center justify-center"
+    >
+      Записаться
+    </button>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ЗАПИСИ НА СЕРВИС ==================== -->
+  <div
+    id="booking-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    onclick="if (event.target === this) closeBookingModal()"
+  >
+    <div class="bg-slateDark rounded-2xl max-w-lg w-full p-6 sm:p-8 border border-steelLine shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        aria-label="Закрыть окно"
+        onclick="closeBookingModal()"
+        class="absolute top-5 right-5 w-9 h-9 flex items-center justify-center rounded-xl bg-asphalt border border-steelLine text-steel hover:text-chalk transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-copper mb-1.5">Запись в техцентр</p>
+      <h3 id="booking-modal-title" class="text-2xl font-bold text-chalk mb-2">Записаться на сервис</h3>
+      <p class="text-sm text-steel mb-6">Перезвоним в течение 15 минут, уточним детали и подберем удобное время заезда.</p>
+
+      <form id="modal-booking-form" onsubmit="handleBookingSubmit(event, 'modal')" novalidate class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-name" class="block text-sm font-medium text-chalk mb-1.5">Ваше имя *</label>
+            <input
+              id="modal-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Дмитрий"
+              class="w-full h-11 px-4 rounded-xl bg-asphalt border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+            />
+          </div>
+
+          <div>
+            <label for="modal-phone" class="block text-sm font-medium text-chalk mb-1.5">Телефон или Telegram *</label>
+            <input
+              id="modal-phone"
+              name="phone"
+              type="text"
+              required
+              placeholder="+7 (999) 000-00-00"
+              class="w-full h-11 px-4 rounded-xl bg-asphalt border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-car" class="block text-sm font-medium text-chalk mb-1.5">Автомобиль (марка, модель, год)</label>
+          <input
+            id="modal-car"
+            name="car"
+            type="text"
+            placeholder="Kia Sportage 2019"
+            class="w-full h-11 px-4 rounded-xl bg-asphalt border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper"
+          />
+        </div>
+
+        <div>
+          <label for="modal-comment" class="block text-sm font-medium text-chalk mb-1.5">Выбранная услуга или комментарий</label>
+          <textarea
+            id="modal-comment"
+            name="comment"
+            rows="3"
+            placeholder="Опишите задачу или удобный день для визита"
+            class="w-full p-3.5 rounded-xl bg-asphalt border border-steelLine text-[15px] text-chalk placeholder:text-steelMuted focus:outline-none focus:border-copper resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Обязательное согласие на обработку ПДн по 152-ФЗ -->
+        <div class="p-3.5 rounded-xl bg-asphalt/80 border border-steelLine">
+          <label class="flex items-start gap-2.5 text-[13px] text-steel leading-relaxed cursor-pointer">
+            <input
+              id="modal-consent"
+              name="consent"
+              type="checkbox"
+              required
+              class="mt-0.5 w-4 h-4 rounded border-steelLine accent-copper cursor-pointer shrink-0"
+            />
+            <span>
+              Соглашаюсь с <button type="button" onclick="openLegalModal('consent')" class="underline text-chalk hover:text-copper cursor-pointer">обработкой персональных данных</button> и <button type="button" onclick="openLegalModal('privacy')" class="underline text-chalk hover:text-copper cursor-pointer">Политикой конфиденциальности</button>.
+            </span>
+          </label>
+        </div>
+
+        <div id="modal-form-error" class="hidden p-3.5 rounded-xl bg-red-950/50 border border-red-500/50 text-[13px] text-red-200"></div>
+
+        <button
+          type="submit"
+          class="w-full h-12 rounded-xl bg-copper text-chalk text-[15px] font-semibold hover:bg-copperHover transition-colors cursor-pointer"
+        >
+          Подтвердить запись
+        </button>
+
+        <div id="modal-form-status" class="hidden p-3.5 rounded-xl bg-asphalt border border-copper/60 text-sm text-chalk"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ЮРИДИЧЕСКИХ ДОКУМЕНТОВ ==================== -->
+  <div
+    id="legal-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="legal-modal-title"
+    onclick="if (event.target === this) closeLegalModal()"
+  >
+    <div class="bg-slateDark rounded-2xl max-w-2xl w-full max-h-[84vh] flex flex-col border border-steelLine shadow-2xl">
+      <div class="p-5 sm:px-8 border-b border-steelLine flex items-center justify-between gap-4 shrink-0">
+        <h3 id="legal-modal-title" class="text-xl font-bold text-chalk leading-snug">Документ</h3>
+        <button
+          type="button"
+          aria-label="Закрыть документ"
+          onclick="closeLegalModal()"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-asphalt border border-steelLine text-steel hover:text-chalk transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="p-6 sm:px-8 overflow-y-auto text-[15px] text-steel leading-7 space-y-5"></div>
+      <div class="p-4 sm:px-8 border-t border-steelLine flex justify-end shrink-0">
+        <button
+          type="button"
+          onclick="closeLegalModal()"
+          class="h-10 px-6 rounded-xl bg-asphalt border border-steelLine text-chalk text-sm font-semibold hover:border-copper transition-colors cursor-pointer"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== КОМПАКТНЫЙ БАННЕР УВЕДОМЛЕНИЯ О COOKIE ==================== -->
+  <div
+    id="cookie-banner"
+    class="hidden fixed bottom-20 sm:bottom-5 right-4 left-4 sm:left-auto z-40 sm:max-w-md bg-slateDark/96 backdrop-blur-md border border-steelLine rounded-2xl p-4 sm:p-5 shadow-2xl"
+    role="region"
+    aria-label="Уведомление об использовании файлов cookie"
+  >
+    <p class="text-[13px] text-steel leading-relaxed mb-3.5">
+      Мы используем файлы cookie для корректной работы сайта и сохранения настроек калькулятора. Подробнее в
+      <button type="button" onclick="openLegalModal('privacy')" class="underline text-chalk hover:text-copper cursor-pointer">Политике ПДн</button>.
+    </p>
+    <div class="flex items-center justify-end gap-2.5">
+      <button
+        type="button"
+        onclick="saveCookieChoice('essential')"
+        class="h-9 px-3.5 rounded-xl bg-asphalt border border-steelLine text-chalk text-xs font-medium hover:border-steel transition-colors cursor-pointer"
+      >
+        Только необходимые
+      </button>
+      <button
+        type="button"
+        onclick="saveCookieChoice('all')"
+        class="h-9 px-4 rounded-xl bg-copper text-chalk text-xs font-semibold hover:bg-copperHover transition-colors cursor-pointer"
+      >
+        Принять все
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТЫ ==================== -->
+  <script>
+    // ---------- 1. ДАННЫЕ ПО МАРКАМ АВТОМОБИЛЕЙ ----------
+    const BRAND_GROUPS = {
+      europe: {
+        brands: ['Volkswagen', 'Skoda', 'Audi', 'BMW', 'Mercedes-Benz', 'Volvo', 'Porsche', 'Renault', 'Peugeot', 'Citroen', 'Opel', 'Land Rover'],
+        scanner: 'Дилерское ПО: ODIS (VAG), ISTA+ (BMW), XENTRY (Mercedes), VIDA (Volvo).',
+      },
+      japan: {
+        brands: ['Toyota', 'Lexus', 'Mazda', 'Nissan', 'Infiniti', 'Honda', 'Subaru', 'Mitsubishi', 'Suzuki'],
+        scanner: 'Диагностические комплексы: Techstream (Toyota/Lexus), Consult (Nissan), MUT-III.',
+      },
+      korea: {
+        brands: ['Kia', 'Hyundai', 'Genesis', 'SsangYong'],
+        scanner: 'Дилерский сканер GDS Mobile / KDS с полным доступом к адаптациям АКПП и ДВС.',
+      },
+      china: {
+        brands: ['Geely', 'Chery', 'Haval', 'Exeed', 'Omoda', 'Tank', 'Changan', 'Jetour', 'Jaecoo', 'Lixiang'],
+        scanner: 'Актуальные базы 2026 года Launch X431 Pro и Autel MaxiSys для китайских марок.',
+      },
+      russia: {
+        brands: ['Lada Vesta', 'Lada Granta', 'Lada Largus', 'Lada Niva', 'УАЗ Патриот', 'Москвич 3'],
+        scanner: 'Сканматик 2 Pro — чтение всех блоков управления, сброс адаптаций и обучение.',
+      },
+    };
+
+    function renderBrandGroup(groupKey) {
+      const group = BRAND_GROUPS[groupKey];
+      if (!group) return;
+
+      const grid = document.getElementById('brands-grid');
+      const note = document.getElementById('brands-scanner-note');
+
+      grid.innerHTML = group.brands
+        .map(
+          (brand) => `
+          <div class="px-4 py-3 rounded-xl bg-slateDark border border-steelLine text-[15px] font-medium text-chalk text-center">
+            ${brand}
+          </div>
+        `
+        )
+        .join('');
+
+      note.innerHTML = `
+        <span>${group.scanner}</span>
+        <button type="button" onclick="openBookingModal('Уточнить обслуживание моей марки авто')" class="text-copper font-medium hover:underline cursor-pointer text-left sm:text-right whitespace-nowrap">
+          Не нашли свою марку? Спросите мастера &rarr;
+        </button>
+      `;
+    }
+
+    function switchBrandGroup(groupKey) {
+      document.querySelectorAll('.brand-tab').forEach((tab) => {
+        const active = tab.getAttribute('data-brand-tab') === groupKey;
+        tab.className = active
+          ? 'brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-copper text-chalk'
+          : 'brand-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-asphalt border border-steelLine text-steel hover:text-chalk';
+      });
+      renderBrandGroup(groupKey);
+    }
+
+    // ---------- 2. ДАННЫЕ ПРАЙС-ЛИСТА ----------
+    const SERVICES_DATA = {
+      to: [
+        { name: 'Замена масла и масляного фильтра в ДВС', time: '30 мин', sedan: '1 400 ₽', suv: '1 700 ₽' },
+        { name: 'Замена воздушного и салонного фильтров (комплекс)', time: '20 мин', sedan: '1 000 ₽', suv: '1 200 ₽' },
+        { name: 'Частичная замена масла в АКПП / вариаторе', time: '60 мин', sedan: '2 800 ₽', suv: '3 400 ₽' },
+        { name: 'Замена тормозной жидкости с прокачкой контуров', time: '40 мин', sedan: '1 800 ₽', suv: '2 100 ₽' },
+        { name: 'Замена свечей зажигания (4 цилиндра, рядный ДВС)', time: '40 мин', sedan: '1 600 ₽', suv: '2 000 ₽' },
+        { name: 'Аппаратная замена антифриза в системе охлаждения', time: '50 мин', sedan: '2 200 ₽', suv: '2 600 ₽' },
+      ],
+      suspension: [
+        { name: 'Замена передних тормозных колодок с чисткой направляющих', time: '40 мин', sedan: '1 800 ₽', suv: '2 200 ₽' },
+        { name: 'Замена тормозных дисков и колодок (1 ось)', time: '60 мин', sedan: '3 200 ₽', suv: '3 800 ₽' },
+        { name: 'Замена стойки амортизатора (1 шт.)', time: '60 мин', sedan: '2 500 ₽', suv: '3 100 ₽' },
+        { name: 'Замена ступичного подшипника (1 сторона)', time: '90 мин', sedan: '3 400 ₽', suv: '4 200 ₽' },
+        { name: 'Замена рычага подвески в сборе', time: '50 мин', sedan: '2 200 ₽', suv: '2 800 ₽' },
+        { name: 'Компьютерный сход-развал 3D (2 оси)', time: '45 мин', sedan: '2 800 ₽', suv: '3 400 ₽' },
+      ],
+      diagnostics: [
+        { name: 'Компьютерная диагностика всех ЭБУ с расшифровкой ошибок', time: '30 мин', sedan: '1 500 ₽', suv: '1 500 ₽' },
+        { name: 'Комплексная диагностика ходовой на подъемнике', time: '30 мин', sedan: '1 000 ₽', suv: '1 200 ₽' },
+        { name: 'Проверка герметичности впуска дымогенератором', time: '40 мин', sedan: '1 800 ₽', suv: '2 000 ₽' },
+        { name: 'Эндоскопия цилиндров ДВС (за 4 цилиндра)', time: '60 мин', sedan: '3 500 ₽', suv: '3 800 ₽' },
+        { name: 'Поиск утечки тока и проверка генератора / АКБ', time: '45 мин', sedan: '1 900 ₽', suv: '1 900 ₽' },
+      ],
+      engine: [
+        { name: 'Замена комплекта ремня ГРМ (ролики + ремень)', time: '3–4 ч', sedan: '8 500 ₽', suv: '10 500 ₽' },
+        { name: 'Замена цепи ГРМ (комплекс работ)', time: '5–6 ч', sedan: '14 500 ₽', suv: '17 000 ₽' },
+        { name: 'Замена прокладки клапанной крышки', time: '90 мин', sedan: '3 600 ₽', suv: '4 400 ₽' },
+        { name: 'Мойка радиаторов охлаждения и кондиционера со снятием', time: '2,5 ч', sedan: '6 500 ₽', suv: '7 500 ₽' },
+        { name: 'Замена помпы системы охлаждения', time: '2 ч', sedan: '4 800 ₽', suv: '5 600 ₽' },
+      ],
+    };
+
+    function renderServices(category) {
+      const list = document.getElementById('services-list');
+      const items = SERVICES_DATA[category] || [];
+
+      list.innerHTML = items
+        .map(
+          (item) => `
+          <div class="p-5 sm:px-7 md:py-4.5 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-4 items-start md:items-center hover:bg-slateSoft/45 transition-colors">
+            <div class="md:col-span-5">
+              <p class="text-[15px] sm:text-base font-medium text-chalk leading-snug">${item.name}</p>
+            </div>
+
+            <div class="md:col-span-2 flex items-center justify-between md:block text-sm">
+              <span class="md:hidden text-steel">Время выполнения:</span>
+              <span class="font-mono text-steel">${item.time}</span>
+            </div>
+
+            <div class="md:col-span-2 flex items-center justify-between md:block md:text-right text-[15px]">
+              <span class="md:hidden text-steel">Легковой:</span>
+              <span class="font-mono font-semibold text-chalk">${item.sedan}</span>
+            </div>
+
+            <div class="md:col-span-2 flex items-center justify-between md:block md:text-right text-[15px]">
+              <span class="md:hidden text-steel">Кроссовер / SUV:</span>
+              <span class="font-mono font-semibold text-chalk">${item.suv}</span>
+            </div>
+
+            <div class="md:col-span-1 pt-2 md:pt-0 flex md:justify-end">
+              <button
+                type="button"
+                onclick="openBookingModal('${item.name.replace(/'/g, "\\'")}')"
+                class="w-full md:w-auto h-10 md:h-9 px-4 rounded-xl bg-asphalt border border-steelLine text-[13px] font-semibold text-chalk hover:border-copper hover:text-copper transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Записаться
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function switchServiceTab(category) {
+      document.querySelectorAll('.service-tab').forEach((tab) => {
+        const active = tab.getAttribute('data-service-tab') === category;
+        tab.className = active
+          ? 'service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-copper text-chalk'
+          : 'service-tab h-11 px-5 rounded-xl text-sm font-semibold transition-colors cursor-pointer bg-slateDark border border-steelLine text-steel hover:text-chalk';
+      });
+      renderServices(category);
+    }
+
+    // ---------- 3. ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР ТО ----------
+    const CALC_WORKS = [
+      { id: 'oil', label: 'Замена масла и масляного фильтра в ДВС', labor: 1400, parts: 5800, minutes: 30, defaultChecked: true },
+      { id: 'air', label: 'Замена воздушного фильтра двигателя', labor: 500, parts: 1200, minutes: 15, defaultChecked: true },
+      { id: 'cabin', label: 'Замена салонного фильтра (угольный)', labor: 600, parts: 1400, minutes: 15, defaultChecked: false },
+      { id: 'ecu', label: 'Компьютерная диагностика электронных систем', labor: 1500, parts: 0, minutes: 25, defaultChecked: false },
+      { id: 'chassis', label: 'Диагностика ходовой части на подъемнике', labor: 1000, parts: 0, minutes: 25, defaultChecked: true },
+      { id: 'brake_fluid', label: 'Замена тормозной жидкости DOT-4 с прокачкой', labor: 1800, parts: 1100, minutes: 35, defaultChecked: false },
+    ];
+
+    const calcState = {
+      carClass: 'sedan',
+      engine: 'petrol',
+      partsSource: 'service',
+      selectedIds: new Set(CALC_WORKS.filter((w) => w.defaultChecked).map((w) => w.id)),
+    };
+
+    const CLASS_META = {
+      sedan: { label: 'Седан / Хэтчбек', laborMult: 1.0, partsMult: 1.0 },
+      crossover: { label: 'Кроссовер', laborMult: 1.2, partsMult: 1.15 },
+      suv: { label: 'Внедорожник / Микроавтобус', laborMult: 1.4, partsMult: 1.35 },
+    };
+
+    const ENGINE_META = {
+      petrol: { label: 'Бензин', partsMult: 1.0 },
+      diesel: { label: 'Дизель', partsMult: 1.2 },
+    };
+
+    function formatRub(num) {
+      return Math.round(num / 50) * 50 === 0
+        ? '0 ₽'
+        : (Math.round(num / 50) * 50).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function formatMinutes(totalMin) {
+      if (totalMin === 0) return '0 мин';
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      if (h === 0) return `~ ${m} мин`;
+      if (m === 0) return `~ ${h} ч`;
+      return `~ ${h} ч ${m} мин`;
+    }
+
+    function renderCalcWorksList() {
+      const container = document.getElementById('calc-works-list');
+      container.innerHTML = CALC_WORKS.map((work) => {
+        const checked = calcState.selectedIds.has(work.id);
+        return `
+          <label class="flex items-center justify-between gap-4 p-4 rounded-xl border transition-colors cursor-pointer ${
+            checked ? 'bg-slateDark border-copper/70' : 'bg-slateDark/40 border-steelLine hover:border-steel'
+          }">
+            <div class="flex items-center gap-3.5">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleCalcWork('${work.id}')"
+                class="w-4 h-4 rounded border-steelLine accent-copper cursor-pointer shrink-0"
+              />
+              <span class="text-[15px] text-chalk">${work.label}</span>
+            </div>
+            <span class="font-mono text-[13px] text-steel whitespace-nowrap">${work.minutes} мин</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function updateCalculatorSummary() {
+      const classCfg = CLASS_META[calcState.carClass];
+      const engineCfg = ENGINE_META[calcState.engine];
+
+      let laborTotal = 0;
+      let partsTotal = 0;
+      let timeTotal = 0;
+      const selectedLabels = [];
+
+      CALC_WORKS.forEach((work) => {
+        if (!calcState.selectedIds.has(work.id)) return;
+        laborTotal += work.labor * classCfg.laborMult;
+        if (calcState.partsSource === 'service' && work.parts > 0) {
+          partsTotal += work.parts * classCfg.partsMult * (work.id === 'oil' || work.id === 'air' ? engineCfg.partsMult : 1);
+        }
+        timeTotal += work.minutes;
+        selectedLabels.push(work.label);
+      });
+
+      const grandTotal = laborTotal + partsTotal;
+
+      document.getElementById('calc-config-label').textContent = `${classCfg.label} · ${engineCfg.label}`;
+      document.getElementById('calc-total-time').textContent = formatMinutes(timeTotal);
+      document.getElementById('calc-labor-cost').textContent = formatRub(laborTotal);
+      document.getElementById('calc-parts-label').textContent =
+        calcState.partsSource === 'service' ? 'Расходники сервиса (оригинал / аналог)' : 'Ваши расходники';
+      document.getElementById('calc-parts-cost').textContent =
+        calcState.partsSource === 'service' ? formatRub(partsTotal) : '0 ₽ (свои)';
+      document.getElementById('calc-total-price').textContent = formatRub(grandTotal);
+
+      const summaryList = document.getElementById('calc-selected-summary');
+      if (selectedLabels.length === 0) {
+        summaryList.innerHTML = '<li class="text-steel">Выберите хотя бы одну операцию слева</li>';
+      } else {
+        summaryList.innerHTML = selectedLabels
+          .map((lbl) => `<li class="flex items-start gap-2"><span class="text-copper font-bold">—</span><span>${lbl}</span></li>`)
+          .join('');
+      }
+    }
+
+    function getCalculatorSummaryText() {
+      const classLabel = CLASS_META[calcState.carClass].label;
+      const engineLabel = ENGINE_META[calcState.engine].label;
+      const partsLabel = calcState.partsSource === 'service' ? 'запчасти сервиса' : 'свои запчасти';
+      const totalStr = document.getElementById('calc-total-price').textContent;
+      const selectedWorks = CALC_WORKS.filter((w) => calcState.selectedIds.has(w.id)).map((w) => w.label);
+
+      return selectedWorks.length > 0
+        ? `Расчет ТО (${classLabel}, ${engineLabel}, ${partsLabel}): ${selectedWorks.join('; ')}. Ориентировочно: ${totalStr}.`
+        : `Запись на плановое ТО (${classLabel}, ${engineLabel}).`;
+    }
+
+    function setCalcClass(val) {
+      calcState.carClass = val;
+      document.querySelectorAll('.calc-class-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-calc-class') === val;
+        btn.className = active
+          ? 'calc-class-btn p-4 rounded-xl text-sm font-medium border transition-colors cursor-pointer bg-copper border-copper text-chalk text-left'
+          : 'calc-class-btn p-4 rounded-xl text-sm font-medium border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk text-left';
+      });
+      updateCalculatorSummary();
+    }
+
+    function setCalcEngine(val) {
+      calcState.engine = val;
+      document.querySelectorAll('.calc-engine-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-calc-engine') === val;
+        btn.className = active
+          ? 'calc-engine-btn h-11 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer bg-copper border-copper text-chalk'
+          : 'calc-engine-btn h-11 px-4 rounded-xl text-sm font-semibold border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk';
+      });
+      updateCalculatorSummary();
+    }
+
+    function setCalcParts(val) {
+      calcState.partsSource = val;
+      document.querySelectorAll('.calc-parts-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-calc-parts') === val;
+        btn.className = active
+          ? 'calc-parts-btn h-11 px-3 rounded-xl text-[13px] sm:text-sm font-semibold border transition-colors cursor-pointer bg-copper border-copper text-chalk'
+          : 'calc-parts-btn h-11 px-3 rounded-xl text-[13px] sm:text-sm font-semibold border transition-colors cursor-pointer bg-slateDark border-steelLine text-steel hover:text-chalk';
+      });
+      updateCalculatorSummary();
+    }
+
+    function toggleCalcWork(id) {
+      if (calcState.selectedIds.has(id)) {
+        calcState.selectedIds.delete(id);
+      } else {
+        calcState.selectedIds.add(id);
+      }
+      renderCalcWorksList();
+      updateCalculatorSummary();
+    }
+
+    function submitCalculatorToModal() {
+      openBookingModal(getCalculatorSummaryText());
+    }
+
+    function sendCalculatorToWhatsApp() {
+      const text = `Здравствуйте! Хочу записаться в Гараж-ремонт. ${getCalculatorSummaryText()}`;
+      window.open(`https://wa.me/74958421404?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // ---------- 4. НАВИГАЦИЯ И МОДАЛЬНЫЕ ОКНА ----------
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const burger = document.getElementById('burger-icon');
+      const close = document.getElementById('close-icon');
+      const isHidden = menu.classList.contains('hidden');
+
+      menu.classList.toggle('hidden', !isHidden);
+      burger.classList.toggle('hidden', isHidden);
+      close.classList.toggle('hidden', !isHidden);
+    }
+
+    function openBookingModal(prefillText = '') {
+      const modal = document.getElementById('booking-modal');
+      const commentField = document.getElementById('modal-comment');
+      if (prefillText) {
+        commentField.value = prefillText;
+      }
+      document.getElementById('modal-form-error').classList.add('hidden');
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+      if (document.getElementById('legal-modal').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // ---------- 5. ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ (152-ФЗ, COOKIE, ПП РФ № 290) ----------
+    const LEGAL_DOCS = {
+      privacy: {
+        title: 'Политика обработки персональных данных',
+        html: `
+          <p><strong class="text-chalk block mb-1">1. Общие положения</strong>Настоящая Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и защиты персональных данных пользователей сайта техцентра «Гараж-ремонт» (ООО «Техцентр Гараж-ремонт», ИНН 7726481920, далее — Оператор).</p>
+          <p><strong class="text-chalk block mb-1">2. Состав обрабатываемых данных</strong>При заполнении форм записи и обратной связи Оператор получает: имя, номер телефона или контакт в мессенджере, марку/модель (или VIN) автомобиля и комментарий к заявке. Также сайт может обрабатывать технические данные (IP-адрес, тип браузера, файлы cookie).</p>
+          <p><strong class="text-chalk block mb-1">3. Цели обработки</strong>Данные используются исключительно для записи автомобиля на обслуживание, предварительного расчета стоимости ремонта и подбора запчастей по VIN-номеру, а также для обратной связи с клиентом.</p>
+          <p><strong class="text-chalk block mb-1">4. Файлы cookie</strong>Мы применяем технические файлы cookie для сохранения настроек интерфейса и выбора пользователя в баннере cookie. Пользователь вправе ограничить или отключить cookie в настройках своего браузера.</p>
+          <p><strong class="text-chalk block mb-1">5. Хранение и отзыв согласия</strong>Базы данных размещены на территории Российской Федерации. Вы можете в любой момент запросить уточнение или удаление своих данных, написав на <strong class="text-chalk">privacy@garage-remont.ru</strong>.</p>
+        `,
+      },
+      consent: {
+        title: 'Согласие на обработку персональных данных',
+        html: `
+          <p>Заполняя форму на сайте техцентра «Гараж-ремонт» и отмечая чекбокс согласия, я свободно, своей волей и в своем интересе даю согласие ООО «Техцентр Гараж-ремонт» (ИНН 7726481920, адрес: 117545, г. Москва, ул. Дорожная, д. 54, корп. 4, стр. 2) на обработку моих персональных данных: имени, контактного телефона (или аккаунта мессенджера), сведений об автомобиле и текста обращения.</p>
+          <p><strong class="text-chalk block mb-1">Цель обработки</strong>Обработка заявки, обратный звонок или сообщение мастера-приемщика для согласования времени визита, подбора запасных частей и предварительного расчета стоимости работ.</p>
+          <p><strong class="text-chalk block mb-1">Действия с данными</strong>Сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение с использованием средств автоматизации или без таковых.</p>
+          <p>Настоящее согласие действует до достижения целей обработки либо до его отзыва путем направления уведомления на электронную почту <strong class="text-chalk">privacy@garage-remont.ru</strong>.</p>
+        `,
+      },
+      rules: {
+        title: 'Правила оказания услуг автосервиса и гарантия',
+        html: `
+          <p>Услуги по техническому обслуживанию и ремонту автомототранспортных средств в техцентре «Гараж-ремонт» оказываются в соответствии с Законом РФ «О защите прав потребителей» и <strong class="text-chalk">Правилами оказания услуг по техническому обслуживанию и ремонту автомототранспортных средств</strong>, утвержденными Постановлением Правительства РФ от 11.04.2001 № 290.</p>
+          <p><strong class="text-chalk block mb-1">1. Оформление договора (заказ-наряда)</strong>Приемка автомобиля в ремонт оформляется письменным заказ-нарядом и актом приема-передачи с фиксацией пробега, комплектности и видимых повреждений кузова. Дополнительные работы выполняются исключительно после согласования стоимости с заказчиком.</p>
+          <p><strong class="text-chalk block mb-1">2. Гарантийные обязательства</strong>На выполненные слесарные работы и запасные части, приобретенные у Исполнителя, устанавливается гарантия <strong class="text-chalk">12 месяцев или 20 000 км пробега</strong> (в зависимости от того, что наступит ранее). На работы с использованием запасных частей заказчика гарантия распространяется только на качество выполненных работ.</p>
+          <p><strong class="text-chalk block mb-1">3. Сведения о ценах (ст. 437 ГК РФ)</strong>Стоимость работ в прайс-листе и онлайн-калькуляторе на сайте носит справочный характер и не является публичной офертой. Окончательная смета утверждается в заказ-наряде после осмотра автомобиля.</p>
+        `,
+      },
+    };
+
+    function openLegalModal(docKey) {
+      const doc = LEGAL_DOCS[docKey];
+      if (!doc) return;
+      document.getElementById('legal-modal-title').textContent = doc.title;
+      document.getElementById('legal-modal-body').innerHTML = doc.html;
+      document.getElementById('legal-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legal-modal').classList.add('hidden');
+      if (document.getElementById('booking-modal').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // ---------- 6. УПРАВЛЕНИЕ COOKIE-БАННЕРОМ ----------
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function showCookieBanner(force = false) {
+      const banner = document.getElementById('cookie-banner');
+      if (force || !safeStorageGet('gr_cookie_consent')) {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function saveCookieChoice(choice) {
+      safeStorageSet('gr_cookie_consent', choice);
+      document.getElementById('cookie-banner').classList.add('hidden');
+    }
+
+    // ---------- 7. ПОНЯТНАЯ ВАЛИДАЦИЯ И ОТПРАВКА ФОРМ ----------
+    function handleBookingSubmit(event, source) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.elements['name'].value.trim();
+      const phone = form.elements['phone'].value.trim();
+      const consent = form.elements['consent'].checked;
+
+      const errorBox = document.getElementById(`${source}-form-error`);
+      const statusBox = document.getElementById(`${source}-form-status`);
+
+      errorBox.classList.add('hidden');
+      statusBox.classList.add('hidden');
+
+      if (!name) {
+        errorBox.textContent = 'Пожалуйста, укажите ваше имя, чтобы мастер знал, как к вам обратиться.';
+        errorBox.classList.remove('hidden');
+        form.elements['name'].focus();
+        return;
+      }
+
+      if (phone.length < 5) {
+        errorBox.textContent = 'Укажите корректный номер телефона или никнейм в Telegram.';
+        errorBox.classList.remove('hidden');
+        form.elements['phone'].focus();
+        return;
+      }
+
+      if (!consent) {
+        errorBox.textContent = 'Чтобы отправить заявку, отметьте согласие на обработку персональных данных.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      statusBox.textContent = `Спасибо, ${name}! Заявка передана мастеру-приемщику — свяжемся с вами в течение 15 минут.`;
+      statusBox.classList.remove('hidden');
+      form.reset();
+
+      if (source === 'modal') {
+        setTimeout(() => {
+          statusBox.classList.add('hidden');
+          closeBookingModal();
+        }, 2400);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLegalModal();
+        closeBookingModal();
+      }
+    });
+
+    // Инициализация всех интерактивных блоков
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBrandGroup('europe');
+      renderServices('to');
+      renderCalcWorksList();
+      updateCalculatorSummary();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      showCookieBanner(false);
+    });
+  </script>
+</body>
+</html>
